@@ -12,8 +12,7 @@ export const MILESTONES: readonly Milestone[] = [
   {
     id: "site-ledger",
     title: "Public site & ledger live",
-    description:
-      "Neighbors can see every dollar in and out, and suggest spaces for a free shop.",
+    description: "Neighbors can see every dollar in and out, and suggest spaces for a free shop.",
     status: "done",
   },
   {
@@ -26,8 +25,7 @@ export const MILESTONES: readonly Milestone[] = [
   {
     id: "card-donations",
     title: "Online donations open",
-    description:
-      "Secure card gifts land on the public ledger automatically the moment they clear.",
+    description: "Secure card gifts land on the public ledger automatically the moment they clear.",
     status: "upcoming",
   },
   {
@@ -40,8 +38,7 @@ export const MILESTONES: readonly Milestone[] = [
   {
     id: "secure-space",
     title: "Secure the building",
-    description:
-      "Lease or purchase closes. Expenses and receipts post to the ledger.",
+    description: "Lease or purchase closes. Expenses and receipts post to the ledger.",
     status: "upcoming",
   },
   {

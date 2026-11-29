@@ -14,11 +14,7 @@ export function WorkshopScene() {
         d="M0 200 L80 120 L160 175 L250 95 L360 165 L430 110 L520 150 L620 75 L700 130 L800 90 L800 230 L0 230 Z"
         fill="#7eb3e8"
       />
-      <path
-        d="M120 200 L200 145 L280 185 L0 200 Z"
-        fill="#6aa8e0"
-        opacity="0.6"
-      />
+      <path d="M120 200 L200 145 L280 185 L0 200 Z" fill="#6aa8e0" opacity="0.6" />
       {/* street */}
       <rect y="250" width="800" height="70" fill="#9ca3af" />
       <rect y="245" width="800" height="8" fill="#6b7280" />
@@ -75,8 +71,24 @@ export function WorkshopScene() {
         strokeWidth="2"
       />
       {/* recycling bins */}
-      <rect x="95" y="218" width="28" height="22" fill="#3b82f6" stroke="#1f2937" strokeWidth="1.5" />
-      <rect x="128" y="218" width="28" height="22" fill="#6b7280" stroke="#1f2937" strokeWidth="1.5" />
+      <rect
+        x="95"
+        y="218"
+        width="28"
+        height="22"
+        fill="#3b82f6"
+        stroke="#1f2937"
+        strokeWidth="1.5"
+      />
+      <rect
+        x="128"
+        y="218"
+        width="28"
+        height="22"
+        fill="#6b7280"
+        stroke="#1f2937"
+        strokeWidth="1.5"
+      />
       {/* utility pole */}
       <rect x="700" y="40" width="8" height="210" fill="#4b5563" />
       <line x1="0" y1="55" x2="704" y2="55" stroke="#4b5563" strokeWidth="2" />
