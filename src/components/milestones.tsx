@@ -15,7 +15,7 @@ export function Milestones() {
       className="border-b-2 border-border md:grid md:min-h-[100dvh] md:grid-rows-[1fr_2fr_2fr]"
     >
       {/* Band 1 — header */}
-      <div className="bg-poster-sky px-5 pb-6 pt-10 text-white md:flex md:min-h-0 md:flex-col md:justify-center md:px-10 md:py-8">
+      <div className="bg-poster-sky px-5 pb-6 pt-10 text-poster-ink md:flex md:min-h-0 md:flex-col md:justify-center md:px-10 md:py-8">
         <h2 className="font-display text-5xl leading-none md:text-7xl">Open Bench</h2>
         <p className="mt-2 text-xl font-bold md:text-2xl">{CITY}</p>
       </div>

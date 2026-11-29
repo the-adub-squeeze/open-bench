@@ -1,4 +1,6 @@
 // src/lib/milestones.ts
+import { CITY, CITY_SHORT } from "./city";
+
 export type MilestoneStatus = "done" | "current" | "upcoming";
 
 export type Milestone = {
@@ -17,9 +19,8 @@ export const MILESTONES: readonly Milestone[] = [
   },
   {
     id: "pick-space",
-    title: "Colorado Springs picks the place",
-    description:
-      "Locals nominate sheds, garages, empty buildings, and more across Colorado Springs, Colorado. The most-backed spot sets our first funding goal.",
+    title: `${CITY_SHORT} picks the place`,
+    description: `Locals nominate sheds, garages, empty buildings, and more across ${CITY}. The most-backed spot sets our first funding goal.`,
     status: "current",
   },
   {
@@ -32,7 +33,7 @@ export const MILESTONES: readonly Milestone[] = [
     id: "hit-goal",
     title: "Hit the community goal",
     description:
-      "We raise what the chosen Colorado Springs space needs to buy or lease — tracked in the open.",
+      `We raise what the chosen ${CITY_SHORT} space needs to buy or lease — tracked in the open.`,
     status: "upcoming",
   },
   {
@@ -45,7 +46,7 @@ export const MILESTONES: readonly Milestone[] = [
     id: "doors-open",
     title: "Doors open",
     description:
-      "Anyone in Colorado Springs can bring tools and materials. Community lockers keep gear safe overnight.",
+      `Anyone in ${CITY_SHORT} can bring tools and materials. Community lockers keep gear safe overnight.`,
     status: "upcoming",
   },
 ] as const;
