@@ -2,7 +2,8 @@ export function WorkshopScene() {
   return (
     <svg
       viewBox="0 0 800 320"
-      className="block h-auto w-full"
+      preserveAspectRatio="xMidYMid slice"
+      className="block h-auto w-full max-md:h-auto md:h-full md:w-full"
       role="img"
       aria-label="Open Bench workshop storefront"
     >

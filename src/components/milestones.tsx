@@ -10,18 +10,23 @@ const STATUS_LABEL: Record<MilestoneStatus, string> = {
 
 export function Milestones() {
   return (
-    <section id="milestones" className="border-b-2 border-border">
+    <section
+      id="milestones"
+      className="border-b-2 border-border md:grid md:min-h-[100dvh] md:grid-rows-[1fr_2fr_2fr]"
+    >
       {/* Band 1 — header */}
-      <div className="bg-poster-sky px-5 pb-6 pt-10 text-white md:px-10 md:pt-14">
+      <div className="bg-poster-sky px-5 pb-6 pt-10 text-white md:flex md:min-h-0 md:flex-col md:justify-center md:px-10 md:py-8">
         <h2 className="font-display text-5xl leading-none md:text-7xl">Open Bench</h2>
         <p className="mt-2 text-xl font-bold md:text-2xl">{CITY}</p>
       </div>
 
       {/* Band 2 — illustration */}
-      <WorkshopScene />
+      <div className="min-h-0 overflow-hidden md:h-full">
+        <WorkshopScene />
+      </div>
 
       {/* Band 3 — details */}
-      <div className="relative bg-white px-5 py-8 text-poster-ink md:px-10 md:py-12">
+      <div className="relative bg-white px-5 py-8 text-poster-ink md:min-h-0 md:overflow-y-auto md:px-10 md:py-12">
         <div className="grid grid-cols-3 gap-2 text-center text-sm font-semibold md:text-base">
           <span>never too</span>
           <span>far away</span>
