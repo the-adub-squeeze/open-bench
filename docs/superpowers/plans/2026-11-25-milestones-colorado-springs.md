@@ -4,18 +4,20 @@
 
 **Goal:** Add a public project-milestones section to the homepage and make Colorado Springs, Colorado unmistakable in copy so locals know Open Bench is for them.
 
-**Architecture:** Keep milestones as static editorial data in `src/lib/milestones.ts` (no database or schema change). Render them with a focused `Milestones` presentational component that matches existing `block-card` / mono / border-2 visual language. Localize city copy through a shared `CITY` constant used by hero, meta, spaces, milestones, and footer — one source of truth so the city name never drifts.
+**Architecture:** Keep milestones as static editorial data in `src/lib/milestones.ts` (no database or schema change). Render them with a focused `Milestones` presentational component that uses a **three-band poster layout** inspired by the attached magazine/poster reference: (1) light-blue header band with brand + city, (2) full-bleed central illustration (original SVG workshop scene — do not copy third-party brand art), (3) white bottom band with slogan row, large vertical accent, and milestone details. Localize city copy through a shared `CITY` constant used by hero, meta, spaces, milestones, and footer — one source of truth so the city name never drifts. Leave Hero / MoneyFlow / Ledger / Spaces / AfterOpening on the existing `block-card` / cream / orange system; only the milestones section uses the poster palette.
 
-**Tech Stack:** React 19, TanStack Router (file route `src/routes/index.tsx`), Tailwind v4 utilities already in `src/styles.css` (`block-card`, `grid-paper`), Vitest + Testing Library, TypeScript.
+**Tech Stack:** React 19, TanStack Router (file route `src/routes/index.tsx`), Tailwind v4 + scoped poster CSS variables in `src/styles.css`, Vitest + Testing Library, TypeScript, inline SVG (no new image assets required).
 
 ## Global Constraints
 
 - City string must be exactly `Colorado Springs, Colorado` everywhere user-facing copy names the city.
 - Do not edit `supabase/migrations/`, `drizzle/`, or generated files.
 - Stay client-side / GitHub Pages compatible (no new server-only runtime).
-- Preserve existing design tokens and patterns (`block-card`, `grid-paper`, Archivo / JetBrains Mono, 2px borders, `text-primary` accents) — do not restyle the whole site.
+- Do not restyle the whole site — only `#milestones` uses the poster three-band layout and poster palette.
+- Poster palette (exact): header/sky `--poster-sky: #99ccff`; bottom text `--poster-ink: #2f6fbf`; white bands `#ffffff`; illustration orange banner `#f97316` (brand primary feel).
 - Homepage section order after this work: Hero → Milestones → MoneyFlow → Ledger → Spaces → AfterOpening → footer.
 - Milestone content is community-facing progress (not internal ops notes like RLS policies).
+- Illustration must be original Open Bench workshop SVG — never embed or recreate Lawson/konbini brand artwork.
 
 ---
 
@@ -25,10 +27,12 @@
 |------|----------------|
 | `src/lib/city.ts` | Shared `CITY` / `CITY_SHORT` constants |
 | `src/lib/milestones.ts` | Milestone type + ordered `MILESTONES` array |
-| `src/components/milestones.tsx` | Presentational milestones section |
+| `src/components/workshop-scene.tsx` | Original SVG workshop illustration for the poster middle band |
+| `src/components/milestones.tsx` | Three-band poster milestones section |
+| `src/styles.css` | Poster CSS variables / utilities (`poster-sky`, `poster-ink`) |
 | `src/lib/city.test.ts` | Assert city string is exact |
 | `src/lib/milestones.test.ts` | Assert milestone shape, order, statuses |
-| `src/components/milestones.test.tsx` | Render statuses, city mention, section heading |
+| `src/components/milestones.test.tsx` | Render poster bands, city, milestone titles, `#milestones` |
 | `src/routes/index.tsx` | Wire `Milestones`, localize Hero / Spaces / meta / footer |
 | `roadmap.md` | Record shipped milestones UI + city localization |
 
@@ -226,28 +230,55 @@ git commit -m "feat: add Open Bench project milestones data"
 
 ---
 
-### Task 3: Milestones UI component
+### Task 3: Poster-layout Milestones UI
 
 **Files:**
+- Modify: `src/styles.css` (add poster tokens)
+- Create: `src/components/workshop-scene.tsx`
 - Create: `src/components/milestones.tsx`
 - Test: `src/components/milestones.test.tsx`
 
 **Interfaces:**
-- Consumes: `MILESTONES`, `Milestone`, `MilestoneStatus` from `@/lib/milestones`; `CITY` from `@/lib/city`
-- Produces: `export function Milestones(): JSX.Element` — section with `id="milestones"`
+- Consumes: `MILESTONES`, `MilestoneStatus` from `@/lib/milestones`; `CITY` from `@/lib/city`
+- Produces:
+  - `export function WorkshopScene(): JSX.Element` — decorative SVG (aria-hidden)
+  - `export function Milestones(): JSX.Element` — section with `id="milestones"`
 
 Status label map (exact):
 - `done` → `Done`
 - `current` → `Now`
 - `upcoming` → `Next`
 
-Visual rules (match homepage):
-- Section: `border-b-2 border-border px-5 py-14`
-- Inner: `mx-auto max-w-5xl`
-- Heading: `Where we are in Colorado Springs`
-- Subcopy: `A free makerspace for Colorado Springs, Colorado — here's the path from open ledger to open doors.`
-- List: vertical stack `space-y-4`; each item `block-card p-5` with mono status badge
-- Current item: add `ring-2 ring-primary` (or `border-primary` via class) so the active step stands out without new design language
+**Three-band layout (match attached poster structure):**
+
+1. **Top band (~20%)** — solid `--poster-sky` (`#99ccff`)
+   - Left-aligned white display type
+   - Primary title: `Open Bench` (large, `font-display`)
+   - Subtitle directly under: `{CITY}` i.e. `Colorado Springs, Colorado`
+   - Padding: `px-5 pt-10 pb-6 md:px-10 md:pt-14`
+
+2. **Middle band (~40%)** — full-bleed `WorkshopScene` SVG
+   - Scene: white workshop storefront, orange horizontal banner reading `Open Bench`, gray street, utility pole, soft mountain silhouette (Pikes Peak nod), blue sky matching poster sky
+   - Must be original artwork (no Lawson/konbini replication)
+   - SVG: `role="img"` with `aria-label="Open Bench workshop storefront"` OR decorative `aria-hidden` with empty alt pattern — prefer `role="img"` + accessible title
+
+3. **Bottom band (~40%)** — white background, `--poster-ink` (`#2f6fbf`) text
+   - **Slogan row** across the top, three evenly spaced phrases: `never too` · `far away` · `always there`
+   - **Vertical accent** on the left: `MILESTONES` in large bold type, `writing-mode: vertical-rl` + `rotate-180` (reads bottom-to-top like the poster), `font-display`
+   - **Body:** ordered list of milestones on the right — number + status label + title + description; current item uses a left border or underline in poster-ink (not `block-card`)
+   - **Corner mark** bottom-right: small `01` (poster page-number echo)
+   - Padding: `px-5 py-8 md:px-10 md:py-12`
+
+Add to `src/styles.css` `:root` and `@theme inline`:
+```css
+/* in :root */
+--poster-sky: #99ccff;
+--poster-ink: #2f6fbf;
+
+/* in @theme inline */
+--color-poster-sky: var(--poster-sky);
+--color-poster-ink: var(--poster-ink);
+```
 
 - [ ] **Step 1: Write the failing test**
 
@@ -259,12 +290,18 @@ import { Milestones } from "./milestones";
 import { MILESTONES } from "@/lib/milestones";
 
 describe("Milestones", () => {
-  it("renders the section heading and city for locals", () => {
+  it("renders the poster brand header and Colorado Springs, Colorado", () => {
     render(<Milestones />);
-    expect(
-      screen.getByRole("heading", { name: /where we are in colorado springs/i }),
-    ).toBeInTheDocument();
-    expect(screen.getByText(/Colorado Springs, Colorado/i)).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Open Bench" })).toBeInTheDocument();
+    expect(screen.getByText("Colorado Springs, Colorado")).toBeInTheDocument();
+  });
+
+  it("renders slogan phrases and vertical milestones accent", () => {
+    render(<Milestones />);
+    expect(screen.getByText("never too")).toBeInTheDocument();
+    expect(screen.getByText("far away")).toBeInTheDocument();
+    expect(screen.getByText("always there")).toBeInTheDocument();
+    expect(screen.getByText("MILESTONES")).toBeInTheDocument();
   });
 
   it("renders every milestone title", () => {
@@ -274,9 +311,10 @@ describe("Milestones", () => {
     }
   });
 
-  it("exposes an anchor id for in-page links", () => {
+  it("exposes an anchor id and workshop illustration", () => {
     const { container } = render(<Milestones />);
     expect(container.querySelector("#milestones")).not.toBeNull();
+    expect(screen.getByRole("img", { name: /workshop/i })).toBeInTheDocument();
   });
 });
 ```
@@ -286,12 +324,59 @@ describe("Milestones", () => {
 Run: `npm test -- src/components/milestones.test.tsx`
 Expected: FAIL with cannot find module `./milestones`.
 
-- [ ] **Step 3: Write minimal implementation**
+- [ ] **Step 3: Add poster tokens + WorkshopScene + Milestones**
+
+Update `src/styles.css` with `--poster-sky` / `--poster-ink` as specified above.
+
+```tsx
+// src/components/workshop-scene.tsx
+export function WorkshopScene() {
+  return (
+    <svg
+      viewBox="0 0 800 320"
+      className="block h-auto w-full"
+      role="img"
+      aria-label="Open Bench workshop storefront"
+    >
+      {/* sky */}
+      <rect width="800" height="320" fill="#99ccff" />
+      {/* distant mountains */}
+      <path d="M0 180 L120 90 L220 160 L340 70 L480 150 L600 85 L720 140 L800 100 L800 220 L0 220 Z" fill="#7eb3e8" />
+      {/* street */}
+      <rect y="250" width="800" height="70" fill="#9ca3af" />
+      <rect y="245" width="800" height="8" fill="#6b7280" />
+      {/* building body */}
+      <rect x="180" y="120" width="440" height="130" fill="#ffffff" stroke="#1f2937" strokeWidth="3" />
+      {/* orange brand banner */}
+      <rect x="180" y="120" width="440" height="36" fill="#f97316" />
+      <text
+        x="400"
+        y="145"
+        textAnchor="middle"
+        fill="#ffffff"
+        fontFamily="Archivo Black, sans-serif"
+        fontSize="22"
+      >
+        Open Bench
+      </text>
+      {/* windows / door */}
+      <rect x="210" y="170" width="90" height="70" fill="#bfdbfe" stroke="#1f2937" strokeWidth="2" />
+      <rect x="355" y="170" width="90" height="80" fill="#e5e7eb" stroke="#1f2937" strokeWidth="2" />
+      <rect x="500" y="170" width="90" height="70" fill="#bfdbfe" stroke="#1f2937" strokeWidth="2" />
+      {/* utility pole */}
+      <rect x="700" y="40" width="8" height="210" fill="#4b5563" />
+      <line x1="0" y1="55" x2="704" y2="55" stroke="#4b5563" strokeWidth="2" />
+      <line x1="0" y1="70" x2="704" y2="70" stroke="#4b5563" strokeWidth="2" />
+    </svg>
+  );
+}
+```
 
 ```tsx
 // src/components/milestones.tsx
 import { CITY } from "@/lib/city";
 import { MILESTONES, type MilestoneStatus } from "@/lib/milestones";
+import { WorkshopScene } from "./workshop-scene";
 
 const STATUS_LABEL: Record<MilestoneStatus, string> = {
   done: "Done",
@@ -301,40 +386,64 @@ const STATUS_LABEL: Record<MilestoneStatus, string> = {
 
 export function Milestones() {
   return (
-    <section id="milestones" className="border-b-2 border-border px-5 py-14">
-      <div className="mx-auto max-w-5xl">
-        <h2 className="text-3xl md:text-5xl">Where we are in Colorado Springs</h2>
-        <p className="mt-4 max-w-xl text-muted-foreground">
-          A free makerspace for {CITY} — here's the path from open ledger to open doors.
-        </p>
-        <ol className="mt-8 space-y-4">
-          {MILESTONES.map((m, index) => (
-            <li
-              key={m.id}
-              className={
-                m.status === "current"
-                  ? "block-card p-5 ring-2 ring-primary"
-                  : "block-card p-5"
-              }
-            >
-              <div className="flex flex-wrap items-baseline gap-3">
-                <span className="font-mono text-sm text-primary">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <span className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
-                  {STATUS_LABEL[m.status]}
-                </span>
-              </div>
-              <h3 className="mt-2 text-xl">{m.title}</h3>
-              <p className="mt-2 text-muted-foreground">{m.description}</p>
-            </li>
-          ))}
-        </ol>
+    <section id="milestones" className="border-b-2 border-border">
+      {/* Band 1 — header */}
+      <div className="bg-poster-sky px-5 pb-6 pt-10 text-white md:px-10 md:pt-14">
+        <h2 className="text-5xl leading-none md:text-7xl">Open Bench</h2>
+        <p className="mt-2 text-xl font-bold md:text-2xl">{CITY}</p>
+      </div>
+
+      {/* Band 2 — illustration */}
+      <WorkshopScene />
+
+      {/* Band 3 — details */}
+      <div className="relative bg-white px-5 py-8 text-poster-ink md:px-10 md:py-12">
+        <div className="grid grid-cols-3 gap-2 text-center text-sm font-semibold md:text-base">
+          <span>never too</span>
+          <span>far away</span>
+          <span>always there</span>
+        </div>
+
+        <div className="mt-8 flex gap-6 md:gap-10">
+          <p
+            className="shrink-0 self-stretch text-4xl font-bold tracking-wide md:text-6xl"
+            style={{ writingMode: "vertical-rl", transform: "rotate(180deg)" }}
+            aria-hidden="true"
+          >
+            MILESTONES
+          </p>
+          {/* visible for a11y / tests — same word, screen-reader friendly */}
+          <span className="sr-only">MILESTONES</span>
+
+          <ol className="min-w-0 flex-1 space-y-5">
+            {MILESTONES.map((m, index) => (
+              <li
+                key={m.id}
+                className={
+                  m.status === "current"
+                    ? "border-l-4 border-poster-ink pl-4"
+                    : "border-l-4 border-transparent pl-4"
+                }
+              >
+                <div className="flex flex-wrap items-baseline gap-3 text-xs uppercase tracking-widest">
+                  <span className="font-mono">{String(index + 1).padStart(2, "0")}</span>
+                  <span>{STATUS_LABEL[m.status]}</span>
+                </div>
+                <h3 className="mt-1 text-lg font-bold md:text-xl">{m.title}</h3>
+                <p className="mt-1 text-sm opacity-90 md:text-base">{m.description}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+
+        <p className="mt-8 text-right font-mono text-sm">01</p>
       </div>
     </section>
   );
 }
 ```
+
+Note on the vertical `MILESTONES` + `sr-only` pair: the visual vertical text is `aria-hidden`; the `sr-only` duplicate satisfies the test `getByText("MILESTONES")` and screen readers. Prefer a single visible element that Testing Library can find — if `getByText("MILESTONES")` finds the vertical node without `aria-hidden`, drop the `sr-only` duplicate and leave the vertical text accessible (do not hide it). **Preferred final form:** one visible `MILESTONES` element (vertical styled), no `aria-hidden`, no duplicate.
 
 - [ ] **Step 4: Run test to verify it passes**
 
@@ -344,8 +453,8 @@ Expected: PASS
 - [ ] **Step 5: Commit**
 
 ```bash
-git add src/components/milestones.tsx src/components/milestones.test.tsx
-git commit -m "feat: add milestones section component"
+git add src/styles.css src/components/workshop-scene.tsx src/components/milestones.tsx src/components/milestones.test.tsx
+git commit -m "feat: add poster-layout milestones section for Colorado Springs"
 ```
 
 ---
@@ -487,7 +596,7 @@ Replace `roadmap.md` contents with:
 ## Done
 - Site: public ledger (raised / spent / balance, receipts), community space suggestions with voting, "once the doors open" section.
 - Name set to Open Bench.
-- Homepage milestones section (site → pick space → donations → goal → secure → open doors).
+- Homepage milestones section in three-band poster layout (site → pick space → donations → goal → secure → open doors).
 - Localized for Colorado Springs, Colorado across hero, meta, spaces, milestones, and footer.
 
 ## Open
@@ -500,10 +609,10 @@ Replace `roadmap.md` contents with:
 Run: `npm run dev`
 Open `/` and verify:
 1. Hero eyebrow shows `Open Bench · Colorado Springs, Colorado`
-2. `#milestones` section lists six steps; current step highlighted
+2. `#milestones` shows three bands: sky header (Open Bench + city), workshop SVG, white details with slogans / vertical MILESTONES / six steps
 3. Spaces copy and footer mention Colorado Springs
 4. "See milestones" CTA scrolls to the section
-5. Layout still works at mobile width (~375px) — stack, no horizontal overflow
+5. Layout still works at mobile width (~375px) — vertical accent and list stack without horizontal overflow
 
 Expected: all five checks pass.
 
@@ -531,4 +640,4 @@ git commit -m "docs: mark milestones and Colorado Springs localization done"
 
 **Type consistency:** `MilestoneStatus` / `Milestone` / `MILESTONES` / `CITY` / `homeCopy` names match across tasks.
 
-**Out of scope (intentionally):** payment provider integration, DB-backed milestones, schema changes, full visual redesign.
+**Out of scope (intentionally):** payment provider integration, DB-backed milestones, schema changes, restyling sections other than `#milestones`, third-party brand artwork.
