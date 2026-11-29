@@ -1,6 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { queryOptions, useMutation, useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
 import { useState, type FormEvent } from "react";
+import { Milestones } from "@/components/milestones";
+import { homeCopy } from "@/lib/home-copy";
 import { supabase } from "@/integrations/supabase/client";
 
 const ledgerQuery = queryOptions({
@@ -31,10 +33,10 @@ const spacesQuery = queryOptions({
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Open Bench — a free makerspace, funded in the open" },
-      { name: "description", content: "Donate toward a free community makerspace. Every dollar is logged on a public ledger, and the community picks the building." },
-      { property: "og:title", content: "Open Bench" },
-      { property: "og:description", content: "A free makerspace funded by neighbors, tracked on a public ledger." },
+      { title: homeCopy.metaTitle },
+      { name: "description", content: homeCopy.metaDescription },
+      { property: "og:title", content: homeCopy.ogTitle },
+      { property: "og:description", content: homeCopy.ogDescription },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -63,12 +65,13 @@ function Index() {
   return (
     <main className="min-h-screen bg-background text-foreground">
       <Hero />
+      <Milestones />
       <MoneyFlow />
       <Ledger />
       <Spaces />
       <AfterOpening />
       <footer className="border-t-2 border-border px-5 py-8 text-center text-sm text-muted-foreground">
-        Open Bench · Free forever. No memberships, no fees, no exceptions.
+        {homeCopy.footer}
       </footer>
     </main>
   );
@@ -79,22 +82,22 @@ function Hero() {
     <section className="grid-paper border-b-2 border-border px-5 pb-14 pt-10 md:pt-20">
       <div className="mx-auto max-w-5xl">
         <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
-          Open Bench · Est. by neighbors
+          {homeCopy.heroEyebrow}
         </p>
         <h1 className="mt-4 text-5xl leading-[0.95] md:text-8xl">
           A free shop.<br />
           <span className="text-primary">Built by everyone.</span>
         </h1>
-        <p className="mt-6 max-w-xl text-lg">
-          We're raising money to buy or lease a space where anyone can build, fix and make — for free, forever.
-          Every dollar is logged in public. None of it goes in anyone's pocket.
-        </p>
+        <p className="mt-6 max-w-xl text-lg">{homeCopy.heroBody}</p>
         <div className="mt-8 flex flex-wrap gap-3">
           <a href="#donate" className="block-card bg-primary px-6 py-3 font-bold text-primary-foreground transition-transform hover:-translate-y-0.5">
             Chip in
           </a>
           <a href="#spaces" className="block-card px-6 py-3 font-bold transition-transform hover:-translate-y-0.5">
             Suggest a space
+          </a>
+          <a href="#milestones" className="block-card px-6 py-3 font-bold transition-transform hover:-translate-y-0.5">
+            See milestones
           </a>
         </div>
       </div>
@@ -183,10 +186,7 @@ function Spaces() {
     <section id="spaces" className="border-b-2 border-border px-5 py-14">
       <div className="mx-auto max-w-5xl">
         <h2 className="text-3xl md:text-5xl">You pick the place.<br /><span className="text-primary">That sets the goal.</span></h2>
-        <p className="mt-4 max-w-xl text-muted-foreground">
-          There's no fixed target yet. Know an empty shed, an abandoned building, or an uncle's heated garage that never gets used?
-          Add it. The most-backed spot becomes our first goal — and the space grows as we do.
-        </p>
+        <p className="mt-4 max-w-xl text-muted-foreground">{homeCopy.spacesIntro}</p>
         <div className="mt-8 grid gap-8 md:grid-cols-[1fr_1.2fr]">
           <SuggestForm />
           <div className="space-y-4">
@@ -248,13 +248,13 @@ function SuggestForm() {
     <form onSubmit={onSubmit} className="block-card h-fit space-y-3 p-5">
       <h3 className="text-xl">Suggest a space</h3>
       <label className="block text-sm font-semibold">What is it?
-        <input name="title" required minLength={3} maxLength={120} placeholder="Old fire station on 5th" className={field} />
+        <input name="title" required minLength={3} maxLength={120} placeholder={homeCopy.titlePlaceholder} className={field} />
       </label>
       <label className="block text-sm font-semibold">Type
         <select name="type" className={field}>{SPACE_TYPES.map((t) => <option key={t.value} value={t.value}>{t.label}</option>)}</select>
       </label>
       <label className="block text-sm font-semibold">Neighborhood
-        <input name="area" maxLength={120} className={field} />
+        <input name="area" maxLength={120} placeholder={homeCopy.neighborhoodPlaceholder} className={field} />
       </label>
       <label className="block text-sm font-semibold">Why it'd work
         <textarea name="desc" maxLength={1000} rows={3} className={field} />
