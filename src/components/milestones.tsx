@@ -1,6 +1,5 @@
-import { CITY } from "@/lib/city";
 import { MILESTONES, type MilestoneStatus } from "@/lib/milestones";
-import { WorkshopScene } from "./workshop-scene";
+import { homeCopy } from "@/lib/home-copy";
 
 const STATUS_LABEL: Record<MilestoneStatus, string> = {
   done: "Done",
@@ -8,32 +7,55 @@ const STATUS_LABEL: Record<MilestoneStatus, string> = {
   upcoming: "Next",
 };
 
+const heroImageSrc = `${import.meta.env.BASE_URL}konbini-hero.jpg`;
+
 export function Milestones() {
   return (
-    <section
-      id="milestones"
-      className="border-b-2 border-border md:grid md:min-h-[100dvh] md:grid-rows-[1fr_2fr_2fr]"
-    >
-      {/* Band 1 — header */}
-      <div className="bg-poster-sky px-5 pb-6 pt-10 text-poster-ink md:flex md:min-h-0 md:flex-col md:justify-center md:px-10 md:py-8">
-        <h2 className="font-display text-5xl leading-none md:text-7xl">Open Bench</h2>
-        <p className="mt-2 text-xl font-bold md:text-2xl">{CITY}</p>
+    <section id="milestones" className="border-b-2 border-border">
+      {/* Band 1 — sky header */}
+      <div className="bg-poster-sky px-5 pb-6 pt-10 text-white md:px-10 md:pb-8 md:pt-14">
+        <h1 className="font-display text-5xl leading-[0.9] md:text-8xl">Open Bench</h1>
+        <p className="mt-3 text-lg font-bold md:text-2xl">a community built makers space</p>
       </div>
 
-      {/* Band 2 — illustration */}
-      <div className="min-h-0 overflow-hidden md:h-full">
-        <WorkshopScene />
+      {/* Band 2 — exact pixel-art illustration */}
+      <div className="bg-poster-sky">
+        <img
+          src={heroImageSrc}
+          alt="Pixel-art storefront illustration"
+          className="block h-auto w-full"
+          width={1472}
+          height={1000}
+        />
       </div>
 
-      {/* Band 3 — details */}
-      <div className="relative bg-white px-5 py-8 text-poster-ink md:min-h-0 md:overflow-y-auto md:px-10 md:py-12">
-        <div className="grid grid-cols-3 gap-2 text-center text-sm font-semibold md:text-base">
+      {/* Band 3 — slogans, intro + CTAs, milestones */}
+      <div className="relative bg-white px-5 py-8 text-poster-ink md:px-10 md:py-12">
+        <div className="grid grid-cols-3 gap-2 text-center text-sm font-semibold tracking-wide md:text-base">
           <span>never too</span>
           <span>far away</span>
           <span>always there</span>
         </div>
 
-        <div className="mt-8 flex gap-6 md:gap-10">
+        <div className="mx-auto mt-6 max-w-xl text-sm leading-relaxed md:text-base">
+          <p>{homeCopy.heroBody}</p>
+          <div className="mt-5 flex flex-wrap gap-3">
+            <a
+              href="#donate"
+              className="border-2 border-poster-ink bg-primary px-5 py-2.5 font-bold text-primary-foreground transition-transform hover:-translate-y-0.5"
+            >
+              Chip in
+            </a>
+            <a
+              href="#spaces"
+              className="border-2 border-poster-ink bg-white px-5 py-2.5 font-bold text-poster-ink transition-transform hover:-translate-y-0.5"
+            >
+              Suggest a space
+            </a>
+          </div>
+        </div>
+
+        <div className="mt-10 flex gap-6 md:gap-10">
           <p
             className="font-display shrink-0 self-stretch text-4xl font-bold tracking-wide md:text-6xl"
             style={{ writingMode: "vertical-rl", transform: "rotate(180deg)" }}
@@ -55,7 +77,7 @@ export function Milestones() {
                   <span className="font-mono">{String(index + 1).padStart(2, "0")}</span>
                   <span>{STATUS_LABEL[m.status]}</span>
                 </div>
-                <h3 className="mt-1 text-lg font-bold md:text-xl">{m.title}</h3>
+                <h2 className="mt-1 text-lg font-bold md:text-xl">{m.title}</h2>
                 <p className="mt-1 text-sm opacity-90 md:text-base">{m.description}</p>
               </li>
             ))}

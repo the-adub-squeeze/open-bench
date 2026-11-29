@@ -68,7 +68,6 @@ const SPACE_TYPES = [
 function Index() {
   return (
     <main className="min-h-screen bg-background text-foreground">
-      <Hero />
       <Milestones />
       <MoneyFlow />
       <Ledger />
@@ -78,44 +77,6 @@ function Index() {
         {homeCopy.footer}
       </footer>
     </main>
-  );
-}
-
-function Hero() {
-  return (
-    <section className="grid-paper border-b-2 border-border px-5 pb-14 pt-10 md:pt-20">
-      <div className="mx-auto max-w-5xl">
-        <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
-          {homeCopy.heroEyebrow}
-        </p>
-        <h1 className="mt-4 text-5xl leading-[0.95] md:text-8xl">
-          A free shop.
-          <br />
-          <span className="text-primary">Built by everyone.</span>
-        </h1>
-        <p className="mt-6 max-w-xl text-lg">{homeCopy.heroBody}</p>
-        <div className="mt-8 flex flex-wrap gap-3">
-          <a
-            href="#donate"
-            className="block-card bg-primary px-6 py-3 font-bold text-primary-foreground transition-transform hover:-translate-y-0.5"
-          >
-            Chip in
-          </a>
-          <a
-            href="#spaces"
-            className="block-card px-6 py-3 font-bold transition-transform hover:-translate-y-0.5"
-          >
-            Suggest a space
-          </a>
-          <a
-            href="#milestones"
-            className="block-card px-6 py-3 font-bold transition-transform hover:-translate-y-0.5"
-          >
-            See milestones
-          </a>
-        </div>
-      </div>
-    </section>
   );
 }
 
