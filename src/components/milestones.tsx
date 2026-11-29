@@ -1,5 +1,5 @@
 import { MILESTONES, type MilestoneStatus } from "@/lib/milestones";
-import { homeCopy } from "@/lib/home-copy";
+import { GOFUNDME_URL, homeCopy } from "@/lib/home-copy";
 
 const STATUS_LABEL: Record<MilestoneStatus, string> = {
   done: "Done",
@@ -15,42 +15,44 @@ export function Milestones() {
       {/* Band 1 — sky header */}
       <div className="bg-poster-sky px-5 pb-6 pt-10 text-white md:px-10 md:pb-8 md:pt-14">
         <h1 className="font-display text-5xl leading-[0.9] md:text-8xl">Open Bench</h1>
-        <p className="mt-3 text-lg font-bold md:text-2xl">a community built makers space</p>
+        <p className="mt-3 text-lg font-bold md:text-2xl">{homeCopy.heroTagline}</p>
       </div>
 
-      {/* Band 2 — exact pixel-art illustration */}
+      {/* Band 2 — storefront illustration */}
       <div className="bg-poster-sky">
         <img
           src={heroImageSrc}
-          alt="Pixel-art storefront illustration"
+          alt="Pixel-art storefront with adubsqz sign"
           className="block h-auto w-full"
           width={1472}
           height={1000}
         />
       </div>
 
-      {/* Band 3 — slogans, intro + CTAs, milestones */}
+      {/* Band 3 — intro, CTAs, milestones */}
       <div className="relative bg-white px-5 py-8 text-poster-ink md:px-10 md:py-12">
-        <div className="grid grid-cols-3 gap-2 text-center text-sm font-semibold tracking-wide md:text-base">
-          <span>never too</span>
-          <span>far away</span>
-          <span>always there</span>
-        </div>
-
-        <div className="mx-auto mt-6 max-w-xl text-sm leading-relaxed md:text-base">
+        <div className="mx-auto max-w-2xl text-sm leading-relaxed md:text-base">
           <p>{homeCopy.heroBody}</p>
           <div className="mt-5 flex flex-wrap gap-3">
             <a
-              href="#donate"
+              href={GOFUNDME_URL}
+              target="_blank"
+              rel="noreferrer"
               className="border-2 border-poster-ink bg-primary px-5 py-2.5 font-bold text-primary-foreground transition-transform hover:-translate-y-0.5"
             >
-              Chip in
+              {homeCopy.gofundmeLabel}
+            </a>
+            <a
+              href="#ledger"
+              className="border-2 border-poster-ink bg-white px-5 py-2.5 font-bold text-poster-ink transition-transform hover:-translate-y-0.5"
+            >
+              {homeCopy.ledgerLabel}
             </a>
             <a
               href="#spaces"
               className="border-2 border-poster-ink bg-white px-5 py-2.5 font-bold text-poster-ink transition-transform hover:-translate-y-0.5"
             >
-              Suggest a space
+              {homeCopy.suggestLabel}
             </a>
           </div>
         </div>

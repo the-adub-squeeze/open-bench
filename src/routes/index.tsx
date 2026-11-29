@@ -112,9 +112,10 @@ function MoneyFlow() {
           ))}
         </div>
         <div className="mt-8 block-card bg-accent p-5 text-accent-foreground">
-          <p className="font-bold">Online donations open soon.</p>
+          <p className="font-bold">Donate on GoFundMe for now.</p>
           <p className="mt-1 text-sm">
-            We're setting up secure card payments. Each one will appear on the ledger automatically.
+            Every gift should land on the public ledger. Card payments on this site come later —
+            until then, use the GoFundMe button above.
           </p>
         </div>
       </div>
@@ -127,7 +128,10 @@ function Ledger() {
   const raised = data.filter((e) => e.kind === "donation").reduce((a, e) => a + e.amount_cents, 0);
   const spent = data.filter((e) => e.kind === "expense").reduce((a, e) => a + e.amount_cents, 0);
   return (
-    <section className="border-b-2 border-border bg-secondary px-5 py-14 text-secondary-foreground">
+    <section
+      id="ledger"
+      className="border-b-2 border-border bg-secondary px-5 py-14 text-secondary-foreground"
+    >
       <div className="mx-auto max-w-5xl">
         <h2 className="text-3xl md:text-5xl">The public ledger</h2>
         <p className="mt-2 max-w-xl opacity-80">
