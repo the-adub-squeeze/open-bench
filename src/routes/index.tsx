@@ -8,25 +8,41 @@ import { supabase } from "@/integrations/supabase/client";
 const ledgerQuery = queryOptions({
   queryKey: ["ledger"],
   queryFn: async () => {
-    const { data, error } = await supabase
-      .from("ledger_entries")
-      .select("*")
-      .order("created_at", { ascending: false });
-    if (error) throw error;
-    return data;
+    try {
+      const { data, error } = await supabase
+        .from("ledger_entries")
+        .select("*")
+        .order("created_at", { ascending: false });
+      if (error) {
+        console.warn("[ledger]", error.message);
+        return [];
+      }
+      return data ?? [];
+    } catch (err) {
+      console.warn("[ledger]", err);
+      return [];
+    }
   },
 });
 
 const spacesQuery = queryOptions({
   queryKey: ["spaces"],
   queryFn: async () => {
-    const { data, error } = await supabase
-      .from("space_suggestions")
-      .select("*")
-      .order("votes", { ascending: false })
-      .order("created_at", { ascending: false });
-    if (error) throw error;
-    return data;
+    try {
+      const { data, error } = await supabase
+        .from("space_suggestions")
+        .select("*")
+        .order("votes", { ascending: false })
+        .order("created_at", { ascending: false });
+      if (error) {
+        console.warn("[spaces]", error.message);
+        return [];
+      }
+      return data ?? [];
+    } catch (err) {
+      console.warn("[spaces]", err);
+      return [];
+    }
   },
 });
 
@@ -41,11 +57,13 @@ export const Route = createFileRoute("/")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
-  loader: ({ context }) =>
-    Promise.all([
+  loader: async ({ context }) => {
+    // Prefetch when possible, but never block the SPA on missing/placeholder Supabase.
+    await Promise.allSettled([
       context.queryClient.ensureQueryData(ledgerQuery),
       context.queryClient.ensureQueryData(spacesQuery),
-    ]),
+    ]);
+  },
   component: Index,
 });
 
