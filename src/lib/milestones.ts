@@ -1,6 +1,3 @@
-// src/lib/milestones.ts
-import { CITY, CITY_SHORT } from "./city";
-
 export type MilestoneStatus = "done" | "current" | "upcoming";
 
 export type Milestone = {
@@ -12,41 +9,38 @@ export type Milestone = {
 
 export const MILESTONES: readonly Milestone[] = [
   {
-    id: "site-ledger",
-    title: "Public site & ledger live",
-    description: "Neighbors can see every dollar in and out, and suggest spaces for a free shop.",
+    id: "site-live",
+    title: "Public site live",
+    description:
+      "Open Bench is on the web so neighbors and mission-aligned partners can see the vision clearly.",
     status: "done",
   },
   {
-    id: "pick-space",
-    title: `${CITY_SHORT} picks the place`,
-    description: `Locals nominate sheds, garages, empty buildings, and more across ${CITY}. The most-backed spot sets our first funding goal.`,
+    id: "partner-outreach",
+    title: "In-person 501(c)(3) outreach",
+    description:
+      "Meet local nonprofits one by one — explain mutual benefits, listen, and find the right program fit. None contacted yet.",
     status: "current",
   },
   {
-    id: "card-donations",
-    title: "Online donations open",
-    description: "Secure card gifts land on the public ledger automatically the moment they clear.",
-    status: "upcoming",
-  },
-  {
-    id: "hit-goal",
-    title: "Hit the community goal",
+    id: "llc-nonprofit-terms",
+    title: "Agree partnership terms",
     description:
-      `We raise what the chosen ${CITY_SHORT} space needs to buy or lease — tracked in the open.`,
+      "With counsel and a CPA, structure sponsorship, in-kind support, and program roles so both the LLC and the 501(c)(3) stay compliant.",
     status: "upcoming",
   },
   {
-    id: "secure-space",
-    title: "Secure the building",
-    description: "Lease or purchase closes. Expenses and receipts post to the ledger.",
+    id: "shared-shop",
+    title: "Stand up the shared shop",
+    description:
+      "Tools, benches, safety rules, and hours — a free place to make, teach, and help each other.",
     status: "upcoming",
   },
   {
     id: "doors-open",
-    title: "Doors open",
+    title: "Doors open to the community",
     description:
-      `Anyone in ${CITY_SHORT} can bring tools and materials. Community lockers keep gear safe overnight.`,
+      "Anyone can bring speakers, mics, saws, canvases, 35mm film — whatever they use to express themselves — and have a space to work.",
     status: "upcoming",
   },
 ] as const;

@@ -1,24 +1,22 @@
 import { describe, expect, it } from "vitest";
-import { GOFUNDME_URL, homeCopy } from "./home-copy";
+import { homeCopy } from "./home-copy";
 
 describe("homeCopy", () => {
-  it("puts Colorado Springs, Colorado in meta, spaces, and footer", () => {
+  it("centers Colorado Springs and partnership language", () => {
     const city = "Colorado Springs, Colorado";
     expect(homeCopy.metaTitle).toContain(city);
     expect(homeCopy.metaDescription).toContain(city);
-    expect(homeCopy.ogDescription).toContain(city);
-    expect(homeCopy.spacesIntro).toContain(city);
-    expect(homeCopy.footer).toContain(city);
+    expect(homeCopy.metaDescription.toLowerCase()).toMatch(/501\(c\)\(3\)|partner/);
+    expect(homeCopy.heroBody.toLowerCase()).toMatch(/not crowdfunding/);
+    expect(homeCopy.heroBody.toLowerCase()).toMatch(/501\(c\)\(3\)/);
+    expect(homeCopy.footer.toLowerCase()).toMatch(/not crowdfunding/);
   });
 
-  it("uses the community makerspace pitch and action labels", () => {
-    expect(homeCopy.heroTagline).toBe("a community built makers space");
-    expect(homeCopy.heroBody).toMatch(/community-driven makerspace/i);
-    expect(homeCopy.heroBody).toMatch(/live ledger/i);
-    expect(homeCopy.heroBody).toMatch(/35mm film/i);
-    expect(homeCopy.gofundmeLabel).toBe("GoFundMe");
-    expect(homeCopy.ledgerLabel).toBe("Live ledger");
-    expect(homeCopy.suggestLabel).toBe("Suggest a space");
-    expect(GOFUNDME_URL).toMatch(/^https:\/\/www\.gofundme\.com\//);
+  it("drops gofundme and ledger CTAs", () => {
+    expect(homeCopy).not.toHaveProperty("gofundmeLabel");
+    expect(homeCopy).not.toHaveProperty("ledgerLabel");
+    expect(homeCopy).not.toHaveProperty("suggestLabel");
+    expect(homeCopy.ctaBenefits).toBe("See mutual benefits");
+    expect(homeCopy.ctaPartners).toBe("View 501(c)(3) list");
   });
 });

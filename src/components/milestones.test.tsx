@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { Milestones } from "./milestones";
 import { MILESTONES } from "@/lib/milestones";
-import { GOFUNDME_URL, homeCopy } from "@/lib/home-copy";
+import { homeCopy } from "@/lib/home-copy";
 
 describe("Milestones", () => {
   it("renders Open Bench and community makerspace tagline", () => {
@@ -11,24 +11,21 @@ describe("Milestones", () => {
     expect(screen.getByText(homeCopy.heroTagline)).toBeInTheDocument();
   });
 
-  it("renders updated intro copy and three action buttons", () => {
+  it("renders partnership pitch and CTAs without crowdfunding or ledger", () => {
     render(<Milestones />);
     expect(screen.getByText(homeCopy.heroBody)).toBeInTheDocument();
+    expect(screen.queryByText(/GoFundMe/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/live ledger/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/suggest a space/i)).not.toBeInTheDocument();
     expect(screen.queryByText("never too")).not.toBeInTheDocument();
-    expect(screen.queryByText("far away")).not.toBeInTheDocument();
-    expect(screen.queryByText("always there")).not.toBeInTheDocument();
 
-    const gofundme = screen.getByRole("link", { name: homeCopy.gofundmeLabel });
-    expect(gofundme).toHaveAttribute("href", GOFUNDME_URL);
-    expect(gofundme).toHaveAttribute("target", "_blank");
-
-    expect(screen.getByRole("link", { name: homeCopy.ledgerLabel })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: homeCopy.ctaBenefits })).toHaveAttribute(
       "href",
-      "#ledger",
+      "#benefits",
     );
-    expect(screen.getByRole("link", { name: homeCopy.suggestLabel })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: homeCopy.ctaPartners })).toHaveAttribute(
       "href",
-      "#spaces",
+      "#partners",
     );
     expect(screen.getByText("MILESTONES")).toBeInTheDocument();
   });

@@ -1,6 +1,6 @@
 # Open Bench
 
-Crowd-sourced donations for a free makerspace. Every dollar is logged on a public ledger, and the community helps pick the building.
+A free community makerspace in Colorado Springs, built by an LLC partnering with a mission-aligned 501(c)(3) — not crowdfunding.
 
 ## Local development
 
