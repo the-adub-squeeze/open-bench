@@ -1,9 +1,13 @@
 # Open Bench — roadmap
 
 ## Done
-- Site: public ledger (raised / spent / balance, receipts), community space suggestions with voting, "once the doors open" section.
-- Name set to Open Bench.
+- Public site with three-band poster homepage (Open Bench + storefront art + milestones).
+- Localized for Colorado Springs, Colorado.
+- Partnership model: LLC + mission-aligned 501(c)(3) — not crowdfunding / no public ledger or space-voting on the homepage.
+- Mutual tax/business benefits overview (federal + Colorado) with sources and CPA/counsel disclaimer.
+- Outreach list of local 501(c)(3) candidates marked not contacted yet.
 
 ## Open
-- Card donations: user chose "site first, payments later". When enabled, each donation must land on the ledger automatically.
-- Ledger writes: only the owner can add donations and expenses with receipts; no public write path.
+- In-person outreach to listed nonprofits; explain mutual benefits and find a program fit.
+- With counsel/CPA: structure sponsorship, in-kind support, and program roles.
+- Stand up the shared shop (tools, benches, safety, hours) and open doors to the community.
