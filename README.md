@@ -37,7 +37,8 @@ If you see a markdown README instead of the makerspace UI, Pages is still servin
 `main` via Jekyll. Point Source at the **`gh-pages`** branch and re-run the workflow.
 
 > This workflow uses no third-party Actions (only shell steps), so it works with
-> strict “owner-only actions” org/repo policies.
+> strict “owner-only actions” org/repo policies. It also fast-forwards `gh-pages`
+> instead of force-pushing, because repository rules block non-fast-forward updates.
 
 Local Pages-shaped build:
 
