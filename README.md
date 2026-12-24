@@ -25,7 +25,7 @@ Open the URL Vite prints (default `http://localhost:3000/open-bench/`).
 
 ## GitHub Pages
 
-Pushes to `main` build a static SPA and deploy via `.github/workflows/deploy-pages.yml`.
+Pushes to `main` prerender static HTML and deploy via `.github/workflows/deploy-pages.yml`.
 
 1. Add the `VITE_SUPABASE_*` values as **Settings → Secrets and variables → Actions → Variables**
 2. Repo **Settings → Pages → Build and deployment → Source: Deploy from a branch**
@@ -52,7 +52,7 @@ bunx serve dist/client
 | Script | What it does |
 | --- | --- |
 | `bun run dev` | Vite dev server |
-| `bun run build` | Static SPA into `dist/client` (+ `404.html` for Pages) |
+| `bun run build` | Prerendered HTML into `dist/client` (+ `404.html` for Pages) |
 | `bun run preview` | Preview the production build |
 | `bun test` / `bun run test` | Vitest |
 | `bun run lint` | ESLint |

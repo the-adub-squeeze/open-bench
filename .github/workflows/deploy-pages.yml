@@ -45,14 +45,16 @@ jobs:
           VITE_SUPABASE_PROJECT_ID: ${{ vars.VITE_SUPABASE_PROJECT_ID || secrets.VITE_SUPABASE_PROJECT_ID }}
         run: bun run build
 
-      - name: Verify SPA shell
+      - name: Verify static Pages artifact
         run: |
           set -euo pipefail
           test -f dist/client/index.html
           test -f dist/client/404.html
           test -f dist/client/.nojekyll
           grep -q 'assets/' dist/client/index.html
-          echo "SPA artifact looks good"
+          grep -q 'Open Bench' dist/client/index.html
+          grep -q 'Page not found' dist/client/404.html
+          echo "Static Pages artifact looks good"
 
       - name: Publish to gh-pages branch
         env:

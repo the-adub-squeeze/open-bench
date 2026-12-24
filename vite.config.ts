@@ -18,15 +18,22 @@ export default defineConfig({
   plugins: [
     tailwindcss(),
     tanstackStart({
-      // Local/dev server entry; Pages deploy uses the SPA shell only.
+      // Local/dev server entry; Pages deploy is fully prerendered static HTML.
       server: { entry: "server" },
-      spa: {
+      // Full prerender (not SPA shell) so the browser hydrates HTML that already
+      // contains the homepage. SPA shell hydration is a known React #418 mismatch.
+      prerender: {
         enabled: true,
-        prerender: {
-          outputPath: "/index.html",
-          crawlLinks: false,
-        },
+        crawlLinks: true,
+        autoSubfolderIndex: true,
+        failOnError: true,
       },
+      pages: [
+        {
+          path: "/404",
+          prerender: { enabled: true, outputPath: "/404.html" },
+        },
+      ],
     }),
     viteReact(),
   ],
